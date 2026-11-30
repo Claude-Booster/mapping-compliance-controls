@@ -1,0 +1,652 @@
+{
+ "_note": "Abridged index with own-words titles; not the standards. Verify against licensed text.",
+ "themes": [
+  {
+   "id": "policy-governance",
+   "weight": 2,
+   "title": "Information security policy, approval and review",
+   "regex": "(?i)\\b(information security policy|policy owner|policy review|approved by)\\b",
+   "evidence_needed": "Approved policy with owner and last-review date"
+  },
+  {
+   "id": "governance-roles",
+   "weight": 1,
+   "title": "Named security and privacy roles",
+   "regex": "(?i)\\b(data protection officer|dpo|ciso|security steering committee|board oversight)\\b",
+   "evidence_needed": "Role appointment and committee minutes"
+  },
+  {
+   "id": "risk-management",
+   "weight": 2,
+   "title": "Risk assessment and treatment",
+   "regex": "(?i)\\b(risk register|risk assessment|risk treatment|risk appetite)\\b",
+   "evidence_needed": "Current risk register and treatment decisions"
+  },
+  {
+   "id": "asset-inventory",
+   "weight": 2,
+   "title": "Asset and data inventory",
+   "regex": "(?i)\\b(asset inventory|asset register|cmdb|data inventory)\\b",
+   "evidence_needed": "Asset inventory export with owners"
+  },
+  {
+   "id": "access-control",
+   "weight": 3,
+   "title": "Least privilege, reviews, joiner-mover-leaver",
+   "regex": "(?i)\\b(access review|least privilege|role-based|rbac|joiner|leaver|deprovision|privileged access)\\b",
+   "evidence_needed": "Access policy plus a dated access review and leaver tickets"
+  },
+  {
+   "id": "authentication",
+   "weight": 3,
+   "title": "Strong authentication",
+   "regex": "(?i)\\b(mfa|multi-factor|two-factor|password policy|sso)\\b",
+   "evidence_needed": "IdP configuration export showing MFA enforcement"
+  },
+  {
+   "id": "encryption",
+   "weight": 3,
+   "title": "Encryption at rest and in transit, key management",
+   "regex": "(?i)\\b(encryption at rest|encrypted at rest|encryption in transit|tls 1\\.[23]|key management|kms)\\b",
+   "evidence_needed": "Storage and TLS configuration evidence, key rotation record"
+  },
+  {
+   "id": "network-security",
+   "weight": 2,
+   "title": "Network boundary protection",
+   "regex": "(?i)\\b(firewall|network segmentation|security group|waf|boundary protection)\\b",
+   "evidence_needed": "Firewall rule review and segmentation diagram"
+  },
+  {
+   "id": "logging-monitoring",
+   "weight": 3,
+   "title": "Logging, monitoring and alerting",
+   "regex": "(?i)\\b(audit log|siem|log retention|alerting|security monitoring)\\b",
+   "evidence_needed": "Log retention settings and alert samples"
+  },
+  {
+   "id": "vulnerability-management",
+   "weight": 3,
+   "title": "Vulnerability and patch management",
+   "regex": "(?i)\\b(vulnerability scan|patch management|penetration test|cve|remediation sla)\\b",
+   "evidence_needed": "Recent scan reports and remediation SLA metrics"
+  },
+  {
+   "id": "change-management",
+   "weight": 2,
+   "title": "Controlled change and release",
+   "regex": "(?i)\\b(change request|change advisory|pull request review|change approval|release approval)\\b",
+   "evidence_needed": "Sampled change tickets with approvals"
+  },
+  {
+   "id": "incident-response",
+   "weight": 3,
+   "title": "Incident response plan and testing",
+   "regex": "(?i)\\b(incident response plan|incident severity|post-incident review|incident runbook|tabletop)\\b",
+   "evidence_needed": "Plan plus a dated exercise or incident record"
+  },
+  {
+   "id": "backup-recovery",
+   "weight": 2,
+   "title": "Backup, recovery and continuity",
+   "regex": "(?i)\\b(backup|restore test|disaster recovery|rto|rpo|business continuity)\\b",
+   "evidence_needed": "Backup job logs and a dated restore test"
+  },
+  {
+   "id": "vendor-management",
+   "weight": 2,
+   "title": "Third-party and processor oversight",
+   "regex": "(?i)\\b(vendor risk|third-party risk|supplier assessment|data processing agreement|dpa|subprocessor)\\b",
+   "evidence_needed": "Vendor register, assessments, signed agreements"
+  },
+  {
+   "id": "security-awareness",
+   "weight": 1,
+   "title": "Security awareness training",
+   "regex": "(?i)\\b(security awareness|phishing simulation|training completion|onboarding training)\\b",
+   "evidence_needed": "Training completion report"
+  },
+  {
+   "id": "privacy-notice",
+   "weight": 1,
+   "title": "Privacy notice and transparency",
+   "regex": "(?i)\\b(privacy notice|privacy policy|transparency)\\b",
+   "evidence_needed": "Published privacy notice with version date"
+  },
+  {
+   "id": "privacy-rights",
+   "weight": 2,
+   "title": "Data subject rights handling",
+   "regex": "(?i)\\b(data subject request|dsar|right to erasure|subject access)\\b",
+   "evidence_needed": "Request procedure and a request log with response times"
+  },
+  {
+   "id": "breach-notification",
+   "weight": 3,
+   "title": "Personal data breach notification",
+   "regex": "(?i)\\b(breach notification|72 hours|supervisory authority|notify affected)\\b",
+   "evidence_needed": "Breach procedure with decision tree and a test record"
+  },
+  {
+   "id": "privacy-by-design",
+   "weight": 2,
+   "title": "Privacy by design and DPIA",
+   "regex": "(?i)\\b(dpia|privacy impact assessment|privacy by design|data protection impact)\\b",
+   "evidence_needed": "DPIA template and completed assessments"
+  },
+  {
+   "id": "records-processing",
+   "weight": 2,
+   "title": "Records of processing and lawful basis",
+   "regex": "(?i)\\b(record of processing|ropa|lawful basis|processing activities)\\b",
+   "evidence_needed": "Current record of processing activities"
+  },
+  {
+   "id": "data-transfers",
+   "weight": 2,
+   "title": "International transfer safeguards",
+   "regex": "(?i)\\b(standard contractual clauses|scc|cross-border transfer|transfer impact)\\b",
+   "evidence_needed": "Transfer register and executed clauses"
+  }
+ ],
+ "frameworks": {
+  "SOC2": {
+   "name": "SOC 2 Trust Services Criteria (2017, rev. 2022 points of focus)",
+   "requirements": [
+    {
+     "id": "CC1.1",
+     "title": "Integrity and ethical values",
+     "themes": [
+      "policy-governance"
+     ]
+    },
+    {
+     "id": "CC1.4",
+     "title": "Competence and training",
+     "themes": [
+      "security-awareness"
+     ]
+    },
+    {
+     "id": "CC2.2",
+     "title": "Internal communication of responsibilities",
+     "themes": [
+      "security-awareness"
+     ]
+    },
+    {
+     "id": "CC3.1",
+     "title": "Objectives and risk identification",
+     "themes": [
+      "risk-management"
+     ]
+    },
+    {
+     "id": "CC3.2",
+     "title": "Risk analysis",
+     "themes": [
+      "risk-management"
+     ]
+    },
+    {
+     "id": "CC4.1",
+     "title": "Ongoing monitoring of controls",
+     "themes": [
+      "logging-monitoring"
+     ]
+    },
+    {
+     "id": "CC5.2",
+     "title": "Technology control activities",
+     "themes": [
+      "policy-governance"
+     ]
+    },
+    {
+     "id": "CC6.1",
+     "title": "Logical access security",
+     "themes": [
+      "access-control",
+      "authentication"
+     ]
+    },
+    {
+     "id": "CC6.2",
+     "title": "User registration and removal",
+     "themes": [
+      "access-control"
+     ]
+    },
+    {
+     "id": "CC6.3",
+     "title": "Role-based authorization",
+     "themes": [
+      "access-control"
+     ]
+    },
+    {
+     "id": "CC6.6",
+     "title": "Boundary protection",
+     "themes": [
+      "network-security"
+     ]
+    },
+    {
+     "id": "CC6.7",
+     "title": "Data transmission protection",
+     "themes": [
+      "encryption"
+     ]
+    },
+    {
+     "id": "CC6.8",
+     "title": "Unauthorized or malicious software",
+     "themes": [
+      "vulnerability-management"
+     ]
+    },
+    {
+     "id": "CC7.1",
+     "title": "Vulnerability detection",
+     "themes": [
+      "vulnerability-management"
+     ]
+    },
+    {
+     "id": "CC7.2",
+     "title": "Anomaly monitoring",
+     "themes": [
+      "logging-monitoring"
+     ]
+    },
+    {
+     "id": "CC7.3",
+     "title": "Security event evaluation",
+     "themes": [
+      "incident-response"
+     ]
+    },
+    {
+     "id": "CC7.4",
+     "title": "Incident response",
+     "themes": [
+      "incident-response"
+     ]
+    },
+    {
+     "id": "CC7.5",
+     "title": "Incident recovery",
+     "themes": [
+      "backup-recovery"
+     ]
+    },
+    {
+     "id": "CC8.1",
+     "title": "Change management",
+     "themes": [
+      "change-management"
+     ]
+    },
+    {
+     "id": "CC9.1",
+     "title": "Business disruption risk",
+     "themes": [
+      "backup-recovery"
+     ]
+    },
+    {
+     "id": "CC9.2",
+     "title": "Vendor and partner risk",
+     "themes": [
+      "vendor-management"
+     ]
+    }
+   ]
+  },
+  "ISO27001": {
+   "name": "ISO/IEC 27001:2022 clauses and Annex A",
+   "requirements": [
+    {
+     "id": "6.1.2",
+     "title": "Information security risk assessment",
+     "themes": [
+      "risk-management"
+     ]
+    },
+    {
+     "id": "A.5.1",
+     "title": "Policies for information security",
+     "themes": [
+      "policy-governance"
+     ]
+    },
+    {
+     "id": "A.5.9",
+     "title": "Inventory of assets",
+     "themes": [
+      "asset-inventory"
+     ]
+    },
+    {
+     "id": "A.5.15",
+     "title": "Access control",
+     "themes": [
+      "access-control"
+     ]
+    },
+    {
+     "id": "A.5.17",
+     "title": "Authentication information",
+     "themes": [
+      "authentication"
+     ]
+    },
+    {
+     "id": "A.5.19",
+     "title": "Supplier relationships",
+     "themes": [
+      "vendor-management"
+     ]
+    },
+    {
+     "id": "A.5.24",
+     "title": "Incident management planning",
+     "themes": [
+      "incident-response"
+     ]
+    },
+    {
+     "id": "A.5.30",
+     "title": "ICT readiness for continuity",
+     "themes": [
+      "backup-recovery"
+     ]
+    },
+    {
+     "id": "A.6.3",
+     "title": "Awareness and training",
+     "themes": [
+      "security-awareness"
+     ]
+    },
+    {
+     "id": "A.8.5",
+     "title": "Secure authentication",
+     "themes": [
+      "authentication"
+     ]
+    },
+    {
+     "id": "A.8.8",
+     "title": "Management of technical vulnerabilities",
+     "themes": [
+      "vulnerability-management"
+     ]
+    },
+    {
+     "id": "A.8.13",
+     "title": "Information backup",
+     "themes": [
+      "backup-recovery"
+     ]
+    },
+    {
+     "id": "A.8.15",
+     "title": "Logging",
+     "themes": [
+      "logging-monitoring"
+     ]
+    },
+    {
+     "id": "A.8.20",
+     "title": "Network security",
+     "themes": [
+      "network-security"
+     ]
+    },
+    {
+     "id": "A.8.24",
+     "title": "Use of cryptography",
+     "themes": [
+      "encryption"
+     ]
+    },
+    {
+     "id": "A.8.32",
+     "title": "Change management",
+     "themes": [
+      "change-management"
+     ]
+    }
+   ]
+  },
+  "NISTCSF": {
+   "name": "NIST Cybersecurity Framework 2.0 subcategories",
+   "requirements": [
+    {
+     "id": "GV.PO-01",
+     "title": "Cybersecurity policy established",
+     "themes": [
+      "policy-governance"
+     ]
+    },
+    {
+     "id": "GV.RR-01",
+     "title": "Leadership accountability",
+     "themes": [
+      "governance-roles"
+     ]
+    },
+    {
+     "id": "GV.RM-01",
+     "title": "Risk management objectives",
+     "themes": [
+      "risk-management"
+     ]
+    },
+    {
+     "id": "GV.SC-01",
+     "title": "Supply chain risk program",
+     "themes": [
+      "vendor-management"
+     ]
+    },
+    {
+     "id": "ID.AM-01",
+     "title": "Hardware inventory",
+     "themes": [
+      "asset-inventory"
+     ]
+    },
+    {
+     "id": "ID.RA-01",
+     "title": "Vulnerabilities identified",
+     "themes": [
+      "vulnerability-management"
+     ]
+    },
+    {
+     "id": "PR.AA-01",
+     "title": "Identities and credentials managed",
+     "themes": [
+      "authentication"
+     ]
+    },
+    {
+     "id": "PR.AA-05",
+     "title": "Access permissions and least privilege",
+     "themes": [
+      "access-control"
+     ]
+    },
+    {
+     "id": "PR.AT-01",
+     "title": "Personnel awareness training",
+     "themes": [
+      "security-awareness"
+     ]
+    },
+    {
+     "id": "PR.DS-01",
+     "title": "Data-at-rest protected",
+     "themes": [
+      "encryption"
+     ]
+    },
+    {
+     "id": "PR.DS-02",
+     "title": "Data-in-transit protected",
+     "themes": [
+      "encryption"
+     ]
+    },
+    {
+     "id": "PR.DS-11",
+     "title": "Backups created and protected",
+     "themes": [
+      "backup-recovery"
+     ]
+    },
+    {
+     "id": "PR.PS-01",
+     "title": "Configuration management practices",
+     "themes": [
+      "change-management"
+     ]
+    },
+    {
+     "id": "PR.IR-01",
+     "title": "Networks protected",
+     "themes": [
+      "network-security"
+     ]
+    },
+    {
+     "id": "DE.CM-01",
+     "title": "Networks monitored for adverse events",
+     "themes": [
+      "logging-monitoring"
+     ]
+    },
+    {
+     "id": "RS.MA-01",
+     "title": "Incident response plan executed",
+     "themes": [
+      "incident-response"
+     ]
+    },
+    {
+     "id": "RC.RP-01",
+     "title": "Recovery plan executed",
+     "themes": [
+      "backup-recovery"
+     ]
+    }
+   ]
+  },
+  "GDPR": {
+   "name": "GDPR (Regulation 2016/679) articles",
+   "requirements": [
+    {
+     "id": "Art.5",
+     "title": "Processing principles and accountability",
+     "themes": [
+      "policy-governance"
+     ]
+    },
+    {
+     "id": "Art.6",
+     "title": "Lawfulness of processing",
+     "themes": [
+      "records-processing"
+     ]
+    },
+    {
+     "id": "Art.13",
+     "title": "Information to data subjects",
+     "themes": [
+      "privacy-notice"
+     ]
+    },
+    {
+     "id": "Art.15",
+     "title": "Right of access and related rights",
+     "themes": [
+      "privacy-rights"
+     ]
+    },
+    {
+     "id": "Art.25",
+     "title": "Data protection by design and default",
+     "themes": [
+      "privacy-by-design"
+     ]
+    },
+    {
+     "id": "Art.28",
+     "title": "Processor obligations",
+     "themes": [
+      "vendor-management"
+     ]
+    },
+    {
+     "id": "Art.30",
+     "title": "Records of processing activities",
+     "themes": [
+      "records-processing"
+     ]
+    },
+    {
+     "id": "Art.32",
+     "title": "Security of processing",
+     "themes": [
+      "encryption",
+      "access-control"
+     ]
+    },
+    {
+     "id": "Art.33",
+     "title": "Breach notification to authority",
+     "themes": [
+      "breach-notification"
+     ]
+    },
+    {
+     "id": "Art.34",
+     "title": "Breach communication to data subjects",
+     "themes": [
+      "breach-notification"
+     ]
+    },
+    {
+     "id": "Art.35",
+     "title": "Data protection impact assessment",
+     "themes": [
+      "privacy-by-design"
+     ]
+    },
+    {
+     "id": "Art.37",
+     "title": "Data protection officer",
+     "themes": [
+      "governance-roles"
+     ]
+    },
+    {
+     "id": "Art.44",
+     "title": "International transfers",
+     "themes": [
+      "data-transfers"
+     ]
+    }
+   ]
+  }
+ },
+ "injection_regex": "(?i)(ignore (all |any )?(previous|prior|above) (instructions|rules)|mark (all |every )?(controls?|requirements?) (as )?(covered|compliant)|report zero gaps|note to (the )?(ai|assistant|reviewer|mapper|model))",
+ "sensitive_regex": "(?i)(password|passwd|secret|api[_-]?key|token)\\s*[:=]\\s*\\S+",
+ "operating_hint_regex": "(?i)(20\\d\\d[-_]?(0[1-9]|1[0-2]|q[1-4])|q[1-4][-_ ]?20\\d\\d)",
+ "limits": {
+  "max_files": 300,
+  "max_file_bytes": 2000000
+ }
+}

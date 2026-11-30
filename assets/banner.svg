@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Mapping Compliance Controls banner">
+  <title>Mapping Compliance Controls</title>
+  <rect width="1200" height="300" fill="#10231f"/>
+  <rect x="40" y="40" width="220" height="220" rx="24" fill="#16342d" stroke="#34d399" stroke-width="4"/>
+  <rect x="75" y="80" width="60" height="26" rx="6" fill="#34d399"/>
+  <rect x="75" y="127" width="60" height="26" rx="6" fill="#34d399"/>
+  <rect x="75" y="174" width="60" height="26" rx="6" fill="#34d399"/>
+  <rect x="170" y="80" width="60" height="26" rx="6" fill="#fbbf24"/>
+  <rect x="170" y="127" width="60" height="26" rx="6" fill="#fbbf24"/>
+  <rect x="170" y="174" width="60" height="26" rx="6" fill="#fbbf24"/>
+  <path d="M135 93 H170 M135 140 H170 M135 187 H170" stroke="#ecfdf5" stroke-width="5" fill="none"/>
+  <text x="300" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="700" fill="#ecfdf5">Mapping Compliance Controls</text>
+  <text x="300" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#6ee7b7">SOC 2, ISO 27001, NIST CSF, GDPR: crosswalk, gaps, drafts</text>
+  <text x="300" y="230" font-family="Consolas, monospace" font-size="22" fill="#9ca3af">read-only evidence  |  Read, Grep, Glob, Write  |  human validates</text>
+</svg>
