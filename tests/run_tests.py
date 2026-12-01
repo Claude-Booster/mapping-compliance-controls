@@ -284,9 +284,16 @@ class TestPatternsData(unittest.TestCase):
         self.assertEqual(self.d["limits"]["max_files"], 300)
 
 
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
+
+
 def all_files():
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in ("__pycache__", ".git")]
+        if base == ROOT:
+            dirs[:] = [d for d in dirs if d not in REPO_INFRA]
+            files = [f for f in files if f not in REPO_INFRA]
         for f in files:
             yield os.path.join(base, f)
 
@@ -306,14 +313,15 @@ class TestFrontmatter(unittest.TestCase):
             self.assertNotIn(bad, name)
 
     def test_description(self):
-        desc = " ".join(re.search(r"description: >-\n((?:  .*\n?)+)", self.fm).group(1).split())
+        desc = " ".join(re.search(r"(?m)^description: (.+)$", self.fm).group(1).split())
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertTrue(desc.startswith("Maps"))
         self.assertIn("Use when", desc)
 
     def test_allowed_tools_match_spec(self):
-        self.assertIn("allowed-tools: [Read, Grep, Glob, Write]", self.fm)
+        tools = re.search(r"(?m)^allowed-tools: (.+)$", self.fm).group(1)
+        self.assertEqual([t.strip() for t in tools.split(",")], ["Read", "Grep", "Glob", "Write"])
 
     def test_owner_and_license(self):
         self.assertIn("owner: ACME", self.fm)

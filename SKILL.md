@@ -1,9 +1,8 @@
 ---
 name: mapping-compliance-controls
-description: >-
-  Maps requirements from a framework (SOC 2, ISO 27001, NIST CSF, GDPR) to an organization's existing controls and evidence, highlighting gaps and drafting control narratives. Use when the user is preparing for an audit or mapping policies to a compliance framework.
+description: Maps requirements from a framework (SOC 2, ISO 27001, NIST CSF, GDPR) to an organization's existing controls and evidence, highlighting gaps and drafting control narratives. Use when the user is preparing for an audit or mapping policies to a compliance framework.
 license: MIT
-allowed-tools: [Read, Grep, Glob, Write]
+allowed-tools: Read, Grep, Glob, Write
 metadata:
   version: 0.1.0
   category: Governance, Risk & Compliance
@@ -11,8 +10,7 @@ metadata:
   owner: ACME
   deployment: Enterprise-integrated (read-scoped evidence repos)
   tags: "governance, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Mapping Compliance Controls
