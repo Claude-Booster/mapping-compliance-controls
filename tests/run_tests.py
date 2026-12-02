@@ -346,7 +346,10 @@ class TestFrontmatter(unittest.TestCase):
         for rel in ("README.md", "LICENSE", ".gitattributes", "assets/banner.svg", "assets/flow.svg",
                     "assets/scorecard.svg", "data/patterns.json", "tests/TEST-REPORT.md", "tests/eval.json"):
             self.assertTrue(os.path.isfile(os.path.join(ROOT, *rel.split("/"))), rel)
-        self.assertEqual(read_text(os.path.join(ROOT, ".gitattributes")).strip(), "* text=auto eol=lf")
+        lines = [x for x in read_text(os.path.join(ROOT, ".gitattributes")).splitlines() if x.strip()]
+        self.assertEqual(lines[0], "* text=auto eol=lf")
+        for x in lines[1:]:
+            self.assertRegex(x, r"^(\.githooks/|\.github/|\.gitignore|CLAUDE\.md) export-ignore$")
 
 
 class TestHygiene(unittest.TestCase):
