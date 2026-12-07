@@ -21,4 +21,4 @@ The skill's reasoning (judging context, narratives, self-check) is LLM behaviour
 
 ## SkillSpector scan
 
-SkillSpector 2.13.8, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification. Nothing suppressed. An earlier run flagged one MEDIUM wording in the README and an output file name in SKILL.md as a missing reference; both were fixed, not baselined. Hostile, binary, and secret-like fixtures are assembled at test time in a temp dir.
+SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification. Nothing suppressed. An earlier run flagged one MEDIUM wording in the README and an output file name in SKILL.md as a missing reference; both were fixed, not baselined. Hostile, binary, and secret-like fixtures are assembled at test time in a temp dir.
