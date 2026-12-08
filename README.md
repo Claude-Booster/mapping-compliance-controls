@@ -62,7 +62,7 @@ Full report, draft narrative, backlog, and JSON: `references/worked-example.md`.
 - No scripts ship with the skill. Detection regexes live in data. The only Python is the stdlib test harness (`tests/run_tests.py`, `tests/matcher.py`), which is read-only on the skill.
 - Every narrative is labelled DRAFT; a human owner validates; nothing is sent to an auditor or written to an evidence system.
 - Catalog caveat: requirement titles are an abridged own-words index, not the standards.
-- SkillSpector static scan (no LLM stage), full folder: 0 findings, risk 0 SAFE. Hostile, binary, and secret-like fixtures are built at test time in a temp dir, not committed.
+- SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification. Hostile, binary, and secret-like fixtures are built at test time in a temp dir, not committed.
 
 ## Composability
 
